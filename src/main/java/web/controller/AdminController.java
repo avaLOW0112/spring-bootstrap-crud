@@ -1,10 +1,13 @@
 package web.controller;
 
 import jakarta.validation.Valid;
+import org.springframework.context.support.DefaultMessageSourceResolvable;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import web.model.User;
 import web.repository.RoleRepository;
 import web.service.UserService;
@@ -25,32 +28,18 @@ public class AdminController {
     }
 
     @GetMapping
-    public String list(Model model) {
-        model.addAttribute("users", userService.findAll());
-        return "users";
-    }
-
-    @GetMapping("/new")
-    public String createForm(Model model) {
-        model.addAttribute("user", new User());
-        model.addAttribute("allRoles", roleRepository.findAll());
-        return "user-form";
-    }
-
-    @GetMapping("/edit")
-    public String editForm(@RequestParam(name = "id") Long id, Model model) {
-        User user = userService.findById(id);
-        if (user == null) {
-            return "redirect:/admin";
-        }
-        model.addAttribute("user", user);
-        model.addAttribute("allRoles", roleRepository.findAll());
-        return "user-form";
+    public String list(@AuthenticationPrincipal User principal, Model model) {
+        model.addAttribute("newUser", new User());
+        model.addAttribute("tab", "all");
+        fill(principal, model);
+        return "admin";
     }
 
     @PostMapping("/save")
-    public String save(@Valid @ModelAttribute("user") User user, BindingResult result,
-                       @RequestParam(name = "roleIds", required = false) List<Long> roleIds, Model model) {
+    public String save(@Valid @ModelAttribute("newUser") User user, BindingResult result,
+                       @RequestParam(name = "roleIds", required = false) List<Long> roleIds,
+                       @AuthenticationPrincipal User principal, Model model,
+                       RedirectAttributes attributes) {
         if (roleIds == null) {
             result.rejectValue("roles", "empty", "Choose at least one role");
         } else {
@@ -64,8 +53,14 @@ public class AdminController {
             result.rejectValue("email", "duplicate", "Email is already used");
         }
         if (result.hasErrors()) {
-            model.addAttribute("allRoles", roleRepository.findAll());
-            return "user-form";
+            if (user.getId() != null) {
+                attributes.addFlashAttribute("errors", result.getAllErrors().stream()
+                        .map(DefaultMessageSourceResolvable::getDefaultMessage).toList());
+                return "redirect:/admin";
+            }
+            model.addAttribute("tab", "new");
+            fill(principal, model);
+            return "admin";
         }
         if (user.getId() == null) {
             userService.save(user);
@@ -79,5 +74,12 @@ public class AdminController {
     public String delete(@RequestParam(name = "id") Long id) {
         userService.delete(id);
         return "redirect:/admin";
+    }
+
+    private void fill(User principal, Model model) {
+        User current = userService.findById(principal.getId());
+        model.addAttribute("current", current != null ? current : principal);
+        model.addAttribute("users", userService.findAll());
+        model.addAttribute("allRoles", roleRepository.findAll());
     }
 }

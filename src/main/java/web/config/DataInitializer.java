@@ -25,21 +25,22 @@ public class DataInitializer implements CommandLineRunner {
     public void run(String... args) {
         Role admin = role("ROLE_ADMIN");
         Role user = role("ROLE_USER");
-        create("Admin", "admin@mail.ru", "admin", Set.of(admin, user));
-        create("User", "user@mail.ru", "user", Set.of(user));
+        create("Admin", 28, "admin@mail.ru", "admin", Set.of(admin));
+        create("User", 38, "user@mail.ru", "user", Set.of(user));
     }
 
     private Role role(String name) {
         return roleRepository.findByName(name).orElseGet(() -> roleRepository.save(new Role(name)));
     }
 
-    private void create(String name, String email, String password, Set<Role> roles) {
+    private void create(String name, int age, String email, String password, Set<Role> roles) {
         if (userService.findByEmail(email) != null) {
             return;
         }
         User user = new User();
         user.setFirstName(name);
-        user.setLastName("Test");
+        user.setLastName(name);
+        user.setAge(age);
         user.setEmail(email);
         user.setPassword(password);
         user.setRoles(new HashSet<>(roles));

@@ -18,7 +18,7 @@ public class WebSecurityConfig {
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/user").hasAnyRole("USER", "ADMIN")
                         .anyRequest().authenticated())
-                .formLogin(form -> form.successHandler(handler).permitAll())
+                .formLogin(form -> form.loginPage("/login").successHandler(handler).permitAll())
                 .logout(logout -> logout.permitAll());
         return http.build();
     }

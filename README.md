@@ -1,8 +1,8 @@
-﻿# Spring Security CRUD
+﻿# Spring Bootstrap CRUD
 
-CRUD-приложение с входом по email и паролю и ролями ADMIN и USER.
+Панель управления пользователями с входом по email и паролю, ролями ADMIN и USER и интерфейсом на Bootstrap.
 
-Технологии: Java 21, Spring Boot, Spring Security, Spring Data JPA, Thymeleaf, MySQL, Maven.
+Технологии: Java 21, Spring Boot, Spring Security, Spring Data JPA, Thymeleaf, Bootstrap 4, MySQL, Maven.
 
 Запуск: запустить MySQL, задать DB_USER и DB_PASSWORD, выполнить mvnw.cmd spring-boot:run и открыть http://localhost:8080
 

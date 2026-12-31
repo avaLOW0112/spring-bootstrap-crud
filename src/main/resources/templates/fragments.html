@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<nav th:fragment="navbar" class="navbar navbar-dark bg-dark">
+    <span class="navbar-brand">
+        <b th:text="${current.email}"></b> with roles <span th:text="${current.rolesText}"></span>
+    </span>
+    <form th:action="@{/logout}" method="post" class="m-0">
+        <button type="submit" class="btn btn-link text-secondary">Logout</button>
+    </form>
+</nav>
+
+<div th:fragment="sidebar(active)" class="pt-3 bg-white" style="width: 240px">
+    <ul class="nav nav-pills flex-column text-center">
+        <li class="nav-item" th:if="${current.admin}">
+            <a class="nav-link" th:classappend="${active == 'admin'} ? 'active'" th:href="@{/admin}">Admin</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" th:classappend="${active == 'user'} ? 'active'" th:href="@{/user}">User</a>
+        </li>
+    </ul>
+</div>
+</body>
+</html>

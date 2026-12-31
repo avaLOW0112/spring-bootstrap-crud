@@ -1,19 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title>Users</title></head>
+<head><meta charset="UTF-8"><title>Admin</title></head>
 <body>
+<form th:action="@{/logout}" method="post"><button type="submit">Logout</button></form>
 <h1>Users</h1>
-<p><a th:href="@{/users/new}">Add user</a></p>
+<p><a th:href="@{/admin/new}">Add user</a> | <a th:href="@{/user}">My page</a></p>
 <table border="1">
-    <tr><th>ID</th><th>First name</th><th>Last name</th><th>Email</th><th>Actions</th></tr>
+    <tr><th>ID</th><th>First name</th><th>Last name</th><th>Email</th><th>Roles</th><th>Actions</th></tr>
     <tr th:each="u : ${users}">
         <td th:text="${u.id}"></td>
         <td th:text="${u.firstName}"></td>
         <td th:text="${u.lastName}"></td>
         <td th:text="${u.email}"></td>
+        <td><span th:each="r : ${u.roles}" th:text="${r.shortName} + ' '"></span></td>
         <td>
-            <a th:href="@{/users/edit(id=${u.id})}">Edit</a>
-            <form th:action="@{/users/delete}" method="post" style="display:inline">
+            <a th:href="@{/admin/edit(id=${u.id})}">Edit</a>
+            <form th:action="@{/admin/delete}" method="post" style="display:inline">
                 <input type="hidden" name="id" th:value="${u.id}">
                 <button type="submit">Delete</button>
             </form>

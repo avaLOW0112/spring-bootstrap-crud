@@ -1,18 +1,27 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title>User</title></head>
+<head><meta charset="UTF-8"><title>User form</title></head>
 <body>
+<form th:action="@{/logout}" method="post"><button type="submit">Logout</button></form>
 <h1 th:text="${user.id == null} ? 'New user' : 'Edit user'"></h1>
-<form th:action="@{/users/save}" th:object="${user}" method="post">
+<form th:action="@{/admin/save}" th:object="${user}" method="post">
     <input type="hidden" th:field="*{id}">
     <p>First name: <input type="text" th:field="*{firstName}">
-        <span style="color:red" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></span></p>
+        <span style="color:red" th:errors="*{firstName}"></span></p>
     <p>Last name: <input type="text" th:field="*{lastName}">
-        <span style="color:red" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></span></p>
+        <span style="color:red" th:errors="*{lastName}"></span></p>
     <p>Email: <input type="text" th:field="*{email}">
-        <span style="color:red" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span></p>
+        <span style="color:red" th:errors="*{email}"></span></p>
+    <p>Password: <input type="password" name="password">
+        <span style="color:red" th:errors="*{password}"></span></p>
+    <p>Roles:
+        <label th:each="r : ${allRoles}">
+            <input type="checkbox" name="roleIds" th:value="${r.id}" th:checked="${user.roles.contains(r)}">
+            <span th:text="${r.shortName}"></span>
+        </label>
+        <span style="color:red" th:errors="*{roles}"></span></p>
     <button type="submit">Save</button>
-    <a th:href="@{/users}">Cancel</a>
+    <a th:href="@{/admin}">Cancel</a>
 </form>
 </body>
 </html>

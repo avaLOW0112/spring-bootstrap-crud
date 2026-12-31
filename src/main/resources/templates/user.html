@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>My page</title></head>
+<body>
+<form th:action="@{/logout}" method="post"><button type="submit">Logout</button></form>
+<h1>My page</h1>
+<p>ID: <span th:text="${user.id}"></span></p>
+<p>First name: <span th:text="${user.firstName}"></span></p>
+<p>Last name: <span th:text="${user.lastName}"></span></p>
+<p>Email: <span th:text="${user.email}"></span></p>
+<p>Roles: <span th:each="r : ${user.roles}" th:text="${r.shortName} + ' '"></span></p>
+</body>
+</html>
